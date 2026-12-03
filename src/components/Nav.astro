@@ -1,5 +1,6 @@
 ---
 import { profile } from "../data/profile";
+import { getPublishedPosts } from "../lib/blog";
 
 interface Props {
   // When true, section anchors point back to the home page (used on /blog).
@@ -7,13 +8,15 @@ interface Props {
 }
 const { absoluteLinks = false } = Astro.props;
 const prefix = absoluteLinks ? "/" : "";
+const hasPosts = (await getPublishedPosts()).length > 0;
 
 const links = [
   { href: `${prefix}#about`, label: "About" },
   { href: `${prefix}#experience`, label: "Experience" },
+  { href: `${prefix}#publications`, label: "Publications" },
   { href: `${prefix}#projects`, label: "Projects" },
   { href: `${prefix}#skills`, label: "Skills" },
-  { href: "/blog", label: "Blogs" },
+  ...(hasPosts ? [{ href: "/blog", label: "Blog" }] : []),
   { href: `${prefix}#contact`, label: "Contact" },
 ];
 ---

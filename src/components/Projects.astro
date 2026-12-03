@@ -4,12 +4,17 @@ import Icon from "./Icon.astro";
 
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
+
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
 ---
 
 <section id="projects">
   <div class="inner">
     <div class="section-head reveal">
-      <span class="num">03.</span>
+      <span class="num">{num}.</span>
       <h2>Research &amp; Projects</h2>
       <span class="line"></span>
     </div>
@@ -43,7 +48,8 @@ const rest = projects.filter((p) => !p.featured);
       }
     </div>
 
-    <h3 class="more-title reveal">Other projects</h3>
+    <details class="earlier reveal">
+      <summary>Earlier work ({rest.length} projects)</summary>
     <div class="grid">
       {
         rest.map((p) => (
@@ -67,6 +73,7 @@ const rest = projects.filter((p) => !p.featured);
         ))
       }
     </div>
+    </details>
   </div>
 </section>
 
@@ -140,10 +147,27 @@ const rest = projects.filter((p) => !p.featured);
     text-decoration: underline;
   }
 
-  .more-title {
+  .earlier summary {
+    cursor: pointer;
     text-align: center;
-    font-size: 1.4rem;
-    margin-bottom: 36px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+    list-style: none;
+  }
+  .earlier summary::-webkit-details-marker {
+    display: none;
+  }
+  .earlier summary::before {
+    content: "▸ ";
+    color: var(--accent);
+  }
+  .earlier[open] summary::before {
+    content: "▾ ";
+  }
+  .earlier summary:hover {
+    color: var(--accent);
   }
   .grid {
     display: grid;

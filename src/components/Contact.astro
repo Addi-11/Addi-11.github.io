@@ -1,11 +1,16 @@
 ---
 import { profile } from "../data/profile";
 import Icon from "./Icon.astro";
+
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
 ---
 
 <section id="contact" class="contact">
   <div class="inner contact-inner">
-    <p class="eyebrow reveal">06. What's next</p>
+    <p class="eyebrow reveal">{num}. What's next</p>
     <h2 class="reveal">Let's work together</h2>
     <p class="contact-text reveal">
       I'm actively looking for research-assistant positions and research-oriented

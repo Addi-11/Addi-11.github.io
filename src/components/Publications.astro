@@ -1,0 +1,102 @@
+---
+import { publications } from "../data/profile";
+
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+---
+
+<section id="publications">
+  <div class="inner">
+    <div class="section-head reveal">
+      <span class="num">{num}.</span>
+      <h2>Publications &amp; Patents</h2>
+      <span class="line"></span>
+    </div>
+    <ul class="pubs">
+      {
+        publications.map((p) => (
+          <li class="pub reveal">
+            <span class="pub-kind">{p.kind}</span>
+            <div class="pub-body">
+              <h3>{p.title}</h3>
+              <p class="pub-meta">
+                {p.authors} &middot; <em>{p.venue}</em>
+                {p.year && <> &middot; {p.year}</>}
+              </p>
+              <p class="pub-summary">{p.summary}</p>
+              {p.links && p.links.length > 0 && (
+                <p class="pub-links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      [{l.label}]
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pubs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pub {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+  }
+  .pub-kind {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 4px;
+  }
+  .pub h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .pub-meta {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .pub-summary {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .pub-links {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .pub-links a {
+    color: var(--accent);
+  }
+  .pub-links a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 600px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

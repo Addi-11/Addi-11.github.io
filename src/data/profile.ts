@@ -1,22 +1,23 @@
 export const profile = {
   name: "Aditi Singh",
   initials: "AS",
-  role: "Software Engineer",
+  role: "ML Engineer",
   tagline: "Building toward deep-learning research.",
   // Cycled in the animated hero subtitle.
   roles: [
-    "Software Engineer",
-    "MS Computer Science @ Georgia Tech",
-    "DL researcher in the making",
+    "ML systems → research",
+    "LLM inference & efficiency",
+    "Mechanistic interpretability",
+    "M.S. CS @ Georgia Tech",
   ],
   location: "Bangalore, India",
   email: "aditi.nith11@gmail.com",
   cvUrl:
     "https://drive.google.com/file/d/1o-civ78IcpaNnxPSZEGbIuiMtjgzYVYS/view?usp=drive_link",
   intro:
-    "I am a software engineer working at the intersection of machine learning systems and research. I spent four years on Microsoft's Azure AI Platform scaling LLM inference and evaluation, and I am now on the Finance AI team at InMobi. Alongside work, I am pursuing a Master's in Computer Science with an AI specialization at Georgia Tech.",
+    "I'm an ML engineer working where systems meet research. I spent four years on Microsoft's Azure AI Platform scaling LLM inference and evaluation, and I now build agentic LLM systems on the Finance AI team at InMobi. I'm also doing an M.S. in Computer Science at Georgia Tech, where my interpretability work with Roopa G was accepted at CAISc 2026.",
   focus:
-    "I'm an ML engineer who keeps wandering deeper into the stack - reproducing papers, training models from scratch, and chasing why they work. My focus is LLM efficiency, generative models, and RL. I'm looking for a research-assistant or research-engineering role to make that my full-time work.",
+    "I build and serve large models, and increasingly I want to know why they work. My research spans mechanistic interpretability and LLM efficiency, with a published paper and a granted patent so far. I'm looking for a research-assistant or research-engineering role to make that my full-time work.",
 };
 
 export const socials = [
@@ -63,8 +64,9 @@ export const experience: Experience[] = [
     period: "2026 - Present",
     current: true,
     points: [
-      "Designing an Advertising Insights Engine that processes 200GB+ of daily data through distributed ETL pipelines and pre-aggregation for automated YoY/WoW trend, anomaly, and driver-attribution reporting.",
-      "Architecting an ML framework combining ARIMA forecasting, Isolation Forests, and PCA/clustering with LLM-based narrative generation to produce executive summaries across advertising metrics (CTR, eCPM, impressions).",
+      // TODO(Aditi): add before/after numbers (latency, cost per query, success rate, query coverage).
+      "Own DataLens, a conversational BI product that turns natural-language questions into live dashboards over the company's finance data.",
+      "Re-architected it from a pipeline of 8+ single-purpose LLM agents into a single tool-using agent loop, removing hand-off failures between agents and making new capabilities a matter of adding tools rather than agents.",
     ],
   },
   {
@@ -113,17 +115,15 @@ export type Education = {
 export const education: Education[] = [
   {
     org: "Georgia Institute of Technology",
-    degree: "M.S. Computer Science - AI Specialization",
-    period: "2025 - Present",
-    detail:
-      "Pursuing a Master's with an AI specialization while working full time.",
+    degree: "M.S. Computer Science - Machine Learning",
+    period: "2025 - 2027 (expected)",
+    detail: "GPA 4.0 / 4.0.",
     coursework: [
       "Reinforcement Learning",
       "Machine Learning",
       "Deep Learning",
-      "Computational Neuroscience",
       "Quantum Computing",
-      "GPU Programming",
+      "Research (CS 8903)",
     ],
   },
   {
@@ -135,6 +135,42 @@ export const education: Education[] = [
   },
 ];
 
+export type Publication = {
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  kind: "Paper" | "Patent";
+  summary: string;
+  links?: { label: string; href: string }[];
+};
+
+export const publications: Publication[] = [
+  {
+    title: "Directional Universality Without Geometric Universality",
+    // TODO(Aditi): confirm author order.
+    authors: "Aditi Singh, Roopa G",
+    venue: "CAISc 2026",
+    year: "2026",
+    kind: "Paper",
+    summary:
+      "Mechanistic interpretability work on what is and isn't shared across models' internal representations.",
+    // TODO(Aditi): add { label: "PDF", href: "..." } and/or arXiv / code links.
+    links: [],
+  },
+  {
+    title: "MuxyGPT: Hierarchical Multiplexer Layer for Efficient LLMs",
+    authors: "Aditi Singh",
+    // TODO(Aditi): replace with the patent number, e.g. "Patent No. XXXXXXX".
+    venue: "Granted patent",
+    year: "",
+    kind: "Patent",
+    summary:
+      "A routed, hierarchical unembedding layer that cuts output-layer compute in GPT-style models.",
+    links: [],
+  },
+];
+
 export type Project = {
   title: string;
   blurb: string;
@@ -142,28 +178,29 @@ export type Project = {
   href?: string;
   image?: string;
   featured?: boolean;
+  linkLabel?: string;
 };
 
 export const projects: Project[] = [
   {
     title: "MuxyGPT - Hierarchical Multiplexer Layer",
     blurb:
-      "Optimized LLM inference by architecting a hierarchical unembedding layer with multiplex routing. Built MuxyGPT from a vanilla GPT-2 124M by adding a router and multiplexer in the final layer; on EduFineWeb it beat the baseline HellaSwag score (0.310 vs 0.306) with 16% fewer FLOPs. Patent received.",
+      "A hierarchical unembedding layer with multiplex routing. Starting from GPT-2 124M, I replaced the final projection with a router and multiplexer, cutting FLOPs by 16% while matching the baseline on HellaSwag (0.310 vs 0.306) after training on FineWeb-Edu. The design is now a granted patent.",
     tags: ["Patent", "LLMs", "Mixture-of-Experts", "Efficiency"],
     image: "/images/projects-logo/muxy-gpt.gif",
     featured: true,
   },
   {
-    title: "Multimodal Medical Reasoning Agent",
+    title: "Cortex - Multimodal Medical Reasoning Agent",
     blurb:
-      "Built a multimodal medical agent that combines visual understanding with deterministic tool selection over a 487-tool biomedical library for joint text-image reasoning. Fine-tuned a vision-language model with SFT + RL for tool grounding, reaching 58.2% on MedInstQA, +6.3 points over the SFT-only baseline.",
+      "A vision-language agent that reasons jointly over medical images and text by selecting tools from a 487-tool biomedical library. I fine-tuned the VLM with SFT followed by RL for tool grounding, reaching 58.2% on MedInstQA, 6.3 points above SFT alone. Built for a NeurIPS competition as my Georgia Tech Deep Learning project.",
     tags: ["Multimodal", "Vision-Language", "Reinforcement Learning", "Agents"],
     featured: true,
   },
   {
-    title: "Build Your Own GPT (GPT-2 124M)",
+    title: "GPT-2 124M from Scratch",
     blurb:
-      "Engineered a GPT-2 124M model from scratch in PyTorch, surpassing the original paper's HellaSwag score (0.306 vs 0.282) using ahead-of-time compilation, distributed data parallelism, FlashAttention, the Adam optimizer, and a cosine-decay learning-rate schedule.",
+      "Reproduced GPT-2 124M from scratch in PyTorch, following Karpathy's build-nanogpt, and used it as a testbed for my own architecture experiments. Multi-GPU training with DDP, FlashAttention, ahead-of-time compilation and a cosine LR schedule reaches 0.306 on HellaSwag.",
     tags: ["LLMs", "Pretraining", "PyTorch", "Systems"],
     href: "https://github.com/Addi-11/build-nanogpt",
     image: "/images/projects-logo/gpt2-pretrain.gif",
@@ -259,12 +296,12 @@ export const skills: SkillGroup[] = [
   {
     label: "Research areas",
     items: [
-      "Deep Learning",
-      "LLMs & Efficiency",
+      "Mechanistic Interpretability",
+      "LLM Inference & Efficiency",
       "Reinforcement Learning",
       "Multimodal / Vision-Language",
+      "Agentic LLM Systems",
       "Generative Models",
-      "Computational Neuroscience",
     ],
   },
 ];

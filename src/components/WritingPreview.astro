@@ -3,6 +3,10 @@ import { getPublishedPosts } from "../lib/blog";
 import PostCard from "./PostCard.astro";
 import Icon from "./Icon.astro";
 
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
@@ -11,7 +15,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
     <section id="writing">
       <div class="inner">
         <div class="section-head reveal">
-          <span class="num">04.</span>
+          <span class="num">{num}.</span>
           <h2>Blogs</h2>
           <span class="line" />
           <a href="/blog" class="see-all">

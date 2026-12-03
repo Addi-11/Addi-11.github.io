@@ -1,22 +1,30 @@
 ---
-import { profile, education } from "../data/profile";
+import { profile, education, socials } from "../data/profile";
+import { getPublishedPosts } from "../lib/blog";
+
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
+const hasPosts = (await getPublishedPosts()).length > 0;
+const medium = socials.find((s) => s.label === "Medium")?.href;
 ---
 
 <section id="about">
   <div class="inner">
     <div class="section-head reveal">
-      <span class="num">01.</span>
+      <span class="num">{num}.</span>
       <h2>About</h2>
       <span class="line"></span>
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
         <p>{profile.intro}</p>
-        <p>{profile.focus}</p>
         <p>
           I learn best by building: reproducing papers, training models from
-          scratch, and writing about what worked and what did not. The
-          <a href="/blog">writing</a> section is where I keep those notes.
+          scratch, and writing about what worked and what did not. I keep
+          those notes on my
+          {hasPosts ? <a href="/blog">blog</a> : <a href={medium} target="_blank" rel="noopener">Medium</a>}.
         </p>
       </div>
       <aside class="about-edu reveal">

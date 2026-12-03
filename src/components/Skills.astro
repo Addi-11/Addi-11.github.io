@@ -1,11 +1,16 @@
 ---
 import { skills } from "../data/profile";
+
+interface Props {
+  num: string;
+}
+const { num } = Astro.props;
 ---
 
 <section id="skills" class="skills-section">
   <div class="inner">
     <div class="section-head reveal">
-      <span class="num">05.</span>
+      <span class="num">{num}.</span>
       <h2>Skills</h2>
       <span class="line"></span>
     </div>
